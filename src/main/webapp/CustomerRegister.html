@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="ISO-8859-1">
+<title>Customer Registration | E-Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#edf2ff,#dbeafe,#ede9fe);
+    font-size:13px;
+}
+
+/* Header */
+
+.header{
+    height:70px;
+    background:linear-gradient(90deg,#0f172a,#2563eb,#7c3aed);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    font-weight:600;
+    box-shadow:0 5px 18px rgba(0,0,0,.18);
+}
+
+/* Registration Card */
+
+.register-card{
+    width:760px;
+    margin:40px auto;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.register-card:hover{
+    transform:translateY(-5px);
+}
+
+/* Icon */
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:#fff;
+    font-size:40px;
+    box-shadow:0 10px 25px rgba(37,99,235,.30);
+}
+
+.register-card h2{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#1e293b;
+    margin-bottom:8px;
+}
+
+.register-card p{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+/* Form */
+
+.form-label{
+    font-size:13px;
+    font-weight:600;
+    color:#374151;
+}
+
+.form-control{
+    height:45px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.form-control:focus{
+    border-color:#4f46e5;
+    box-shadow:0 0 10px rgba(79,70,229,.20);
+}
+
+/* Password Eye */
+
+.password-box{
+    position:relative;
+}
+
+.password-box i{
+    position:absolute;
+    right:15px;
+    top:12px;
+    cursor:pointer;
+    color:#6b7280;
+    font-size:18px;
+}
+
+/* Error */
+
+.error{
+    color:#dc2626;
+    font-size:12px;
+    margin-top:4px;
+    display:block;
+}
+
+/* Password Strength */
+
+#strength{
+    font-size:12px;
+    font-weight:600;
+    margin-top:5px;
+}
+
+/* Register Button */
+
+.btn-register{
+    width:100%;
+    height:48px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-register:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(79,70,229,.35);
+}
+
+/* Checkbox */
+
+.form-check{
+    margin-top:15px;
+}
+
+.form-check-label{
+    font-size:13px;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    margin:25px 0;
+    color:#64748b;
+    font-size:12px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.register-card{
+    width:95%;
+    padding:25px;
+}
+
+.header{
+    font-size:17px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<i class="bi bi-shop"></i>&nbsp;&nbsp;
+E-Store Customer Registration
+
+</div>
+
+<div class="register-card">
+
+<div class="icon">
+
+<i class="bi bi-person-plus-fill"></i>
+
+</div>
+
+<h2>Create Your Account</h2>
+
+<p>Please fill in the details below to register.</p>
+
+<form action="reg" method="post" onsubmit="return validateForm()">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Username</label>
+<input
+type="text"
+name="cname"
+id="username"
+class="form-control"
+placeholder="e.g., aruna@123"
+maxlength="25"
+required>
+
+<span id="usernameError" class="text-danger small"></span>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Password</label>
+<input
+type="password"
+name="cpwd"
+id="password"
+class="form-control"
+placeholder="Minimum 8 characters"
+maxlength="20"
+required>
+
+<span id="passwordError" class="text-danger small"></span>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">First Name</label>
+<input
+type="text"
+name="cfname"
+id="fname"
+class="form-control"
+placeholder="Enter first name"
+required>
+
+<span id="fnameError" class="text-danger small"></span>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Last Name</label>
+<input
+type="text"
+name="clname"
+id="lname"
+class="form-control"
+placeholder="Enter last name"
+required>
+
+<span id="lnameError" class="text-danger small"></span>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Address</label>
+<input
+type="text"
+name="caddr"
+id="address"
+class="form-control"
+placeholder="Enter your address"
+maxlength="100"
+required>
+
+<span id="addressError" class="text-danger small"></span>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Email Address</label>
+<input
+type="email"
+name="cmail"
+id="email"
+class="form-control"
+placeholder="example@gmail.com"
+required>
+
+<span id="emailError" class="text-danger small"></span>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Phone Number</label>
+<input
+type="text"
+name="cphone"
+id="phone"
+class="form-control"
+placeholder="10-digit mobile number"
+maxlength="10"
+required>
+
+<span id="phoneError" class="text-danger small"></span>
+</div>
+
+</div>
+
+<input
+type="submit"
+value="Create Account"
+class="btn btn-primary btn-register">
+
+</form>
+<script>
+
+function clearErrors() {
+
+    document.getElementById("usernameError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("fnameError").innerHTML = "";
+    document.getElementById("lnameError").innerHTML = "";
+    document.getElementById("addressError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("phoneError").innerHTML = "";
+
+}
+
+function validateForm() {
+
+    clearErrors();
+
+    let valid = true;
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    /* Username */
+    if(!/^[A-Za-z]+@[0-9]+$/.test(username)){
+        document.getElementById("usernameError").innerHTML =
+        "Username must be like aruna@123.";
+        valid = false;
+    }
+
+    /* Password */
+    if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=!]).{8,20}$/.test(password)){
+        document.getElementById("passwordError").innerHTML =
+        "Password must contain uppercase, lowercase, number and special character.";
+        valid = false;
+    }
+
+    /* First Name */
+    if(!/^[A-Za-z]{2,20}$/.test(fname)){
+        document.getElementById("fnameError").innerHTML =
+        "Enter a valid first name.";
+        valid = false;
+    }
+
+    /* Last Name */
+    if(!/^[A-Za-z]{2,20}$/.test(lname)){
+        document.getElementById("lnameError").innerHTML =
+        "Enter a valid last name.";
+        valid = false;
+    }
+
+    /* Address */
+    if(address.length < 10){
+        document.getElementById("addressError").innerHTML =
+        "Address must contain at least 10 characters.";
+        valid = false;
+    }
+
+    /* Email */
+    if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)){
+        document.getElementById("emailError").innerHTML =
+        "Enter a valid email address.";
+        valid = false;
+    }
+
+    /* Phone */
+    if(!/^[6-9][0-9]{9}$/.test(phone)){
+        document.getElementById("phoneError").innerHTML =
+        "Enter a valid 10-digit mobile number.";
+        valid = false;
+    }
+
+    return valid;
+}
+
+/* Real-time Validation */
+
+document.getElementById("username").addEventListener("input", function () {
+
+    if(/^[A-Za-z]+@[0-9]+$/.test(this.value.trim()))
+        document.getElementById("usernameError").innerHTML = "";
+    else
+        document.getElementById("usernameError").innerHTML =
+        "Example: aruna@123";
+
+});
+
+document.getElementById("password").addEventListener("input", function () {
+
+    if(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=!]).{8,20}$/.test(this.value))
+        document.getElementById("passwordError").innerHTML = "";
+    else
+        document.getElementById("passwordError").innerHTML =
+        "Use uppercase, lowercase, number & special character.";
+
+});
+
+document.getElementById("fname").addEventListener("input", function () {
+
+    if(/^[A-Za-z]{2,20}$/.test(this.value.trim()))
+        document.getElementById("fnameError").innerHTML = "";
+    else
+        document.getElementById("fnameError").innerHTML =
+        "Only letters allowed.";
+
+});
+
+document.getElementById("lname").addEventListener("input", function () {
+
+    if(/^[A-Za-z]{2,20}$/.test(this.value.trim()))
+        document.getElementById("lnameError").innerHTML = "";
+    else
+        document.getElementById("lnameError").innerHTML =
+        "Only letters allowed.";
+
+});
+
+document.getElementById("address").addEventListener("input", function () {
+
+    if(this.value.trim().length >= 10)
+        document.getElementById("addressError").innerHTML = "";
+    else
+        document.getElementById("addressError").innerHTML =
+        "Minimum 10 characters.";
+
+});
+
+document.getElementById("email").addEventListener("input", function () {
+
+    if(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(this.value.trim()))
+        document.getElementById("emailError").innerHTML = "";
+    else
+        document.getElementById("emailError").innerHTML =
+        "Enter a valid email.";
+
+});
+
+document.getElementById("phone").addEventListener("input", function () {
+
+    this.value = this.value.replace(/\D/g, "");
+
+    if(/^[6-9][0-9]{9}$/.test(this.value))
+        document.getElementById("phoneError").innerHTML = "";
+    else
+        document.getElementById("phoneError").innerHTML =
+        "Enter a valid 10-digit mobile number.";
+
+});
+
+</script>
