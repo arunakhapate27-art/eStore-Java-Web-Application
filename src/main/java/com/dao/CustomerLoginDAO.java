@@ -14,7 +14,7 @@ public class CustomerLoginDAO
 		try 
 		{
 			Connection con=DBConnect.getCon();
-			PreparedStatement pstmt=con.prepareStatement("select * from customer where uname=? and pword=?");
+			PreparedStatement pstmt=con.prepareStatement("select * from customer where cuname=? and cpword=?");
 			pstmt.setString(1, uname);
 			pstmt.setString(2, pwd);
 			ResultSet rs=pstmt.executeQuery();
